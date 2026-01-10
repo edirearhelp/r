@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ad Access App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #000;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 15px;
+        opacity: 0.9;
+        margin-bottom: 15px;
+    }
+
+    iframe {
+        width: 100%;
+        height: 300px;
+        border: none;
+        display: none;
+        border-radius: 8px;
+        background: #111;
+    }
+
+    .progress {
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 12px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background: #ff0000;
+        color: #fff;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+    
+    .playstore-btn {
+        background: #4285f4;
+        margin-bottom: 10px;
+    }
+    
+    .highlight-text {
+        background-color: yellow;
+        color: black;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 20px 0;
+        font-weight: bold;
+        word-break: break-all;
+        font-size: 14px;
+    }
+    
+    .buttons-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="welcome">
+        <h1>Welcome</h1>
+        <p>You must watch <b>6 ads</b>, each for <b>5 seconds</b>, to access YouTube.</p>
+        
+        <div class="buttons-container">
+            <button class="playstore-btn" onclick="showPlayStoreOption()">Access Google Play Store</button>
+            <button onclick="startAds()">Access YouTube</button>
+        </div>
+    </div>
+
+    <iframe id="adFrame"></iframe>
+    <div class="progress" id="progress"></div>
+
+    <div id="finish" style="display:none;">
+        <h1>All Ads Completed ✅</h1>
+        <button onclick="goToYouTube()">Go to YouTube</button>
+    </div>
+    
+    <div id="playstoreOption" style="display:none;">
+        <h1>Google Play Store Access</h1>
+        <p>To access Google Play Store, please visit the following link:</p>
+        <div class="highlight-text" id="amazonLink">
+            https://www.amazon.com/Edirear-App-downloar/dp/B0GDW7Z6XQ/ref=sr_1_2?dib=eyJ2IjoiMSJ9.XwX6KNEVSSY3r2XvwrmbcqZu94gtVQYzF4wKnO1eon4XpZ6TWCPpOKWTPZ91GfLJVRsM06GLIirMIpk1LPXm4w.CAABqpW6OlPf2PIeA2M4wxlWNYyDi7OUBhylM6ntcKA&dib_tag=se&qid=1768076863&refinements=p_4%3AEdirear&s=mobile-apps&search-type=ss&sr=1-2
+        </div>
+        <p>After visiting the link, you can watch ads to access YouTube:</p>
+        <button onclick="goToAdPage()">Watch Ads for YouTube Access</button>
+        <button onclick="goBack()" style="background: #666; margin-top: 10px;">Back</button>
+    </div>
+
+</div>
+
+<script>
+const ads = [
+    "https://processesshaken.com/i3x1hzpp?key=0a07adc0d96e21d2f544ae7171a10c91",
+    "https://processesshaken.com/ttfzpfyqc?key=4512127d024e4b52d3420f4aa8dc9422",
+    "https://processesshaken.com/d0z5f48hg?key=40df79f31baf1fb5e3ca060f24188d88",
+    "https://processesshaken.com/k1pxrzvj?key=fb0edb035d413076acd6a6843698b2fb",
+    "https://processesshaken.com/tju3nhjmkx?key=fbd3c297c44a904a5a9e12b3644054de",
+    "https://processesshaken.com/sdtu5bq0a8?key=fd65d4e702f87cefdd0878f501668b8f"
+];
+
+let currentAd = 0;
+
+function showPlayStoreOption() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("playstoreOption").style.display = "block";
+}
+
+function goToAdPage() {
+    document.getElementById("playstoreOption").style.display = "none";
+    document.getElementById("adFrame").style.display = "block";
+    showAd();
+}
+
+function startAds() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("adFrame").style.display = "block";
+    showAd();
+}
+
+function showAd() {
+    if (currentAd < ads.length) {
+        document.getElementById("adFrame").src = ads[currentAd];
+        document.getElementById("progress").innerText =
+            `Watching Ad ${currentAd + 1} of ${ads.length} (5 seconds)`;
+
+        setTimeout(() => {
+            currentAd++;
+            showAd();
+        }, 5000);
+    } else {
+        finishAds();
+    }
+}
+
+function finishAds() {
+    document.getElementById("adFrame").style.display = "none";
+    document.getElementById("progress").style.display = "none";
+    document.getElementById("finish").style.display = "block";
+}
+
+function goToYouTube() {
+    window.location.href = "https://www.youtube.com";
+}
+
+function goBack() {
+    document.getElementById("playstoreOption").style.display = "none";
+    document.getElementById("welcome").style.display = "block";
+}
+</script>
+
+</body>
+</html>
